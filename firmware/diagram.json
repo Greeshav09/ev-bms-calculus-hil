@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Honors BMS Telemetry",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 140, "left": 100, "attrs": {} },
+    { "type": "wokwi-neopixel-matrix", "id": "gauge", "top": 20, "left": 85, "attrs": { "rows": "1", "cols": "8", "matrixLayout": "serpentine" } },
+    { "type": "wokwi-led", "id": "ledSag", "top": 70, "left": 20, "attrs": { "color": "red", "label": "SAG ALERT" } },
+    { "type": "wokwi-led", "id": "ledRegen", "top": 70, "left": 290, "attrs": { "color": "cyan", "label": "REGEN" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 20, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 290, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "gauge:VCC", "pico:3V3", "red", [ "v0" ] ],
+    [ "gauge:GND", "pico:GND.8", "black", [ "v0" ] ],
+    [ "gauge:DIN", "pico:GP16", "green", [ "v0" ] ],
+    [ "ledSag:A", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "pico:GP14", "red", [ "v0" ] ],
+    [ "ledSag:C", "pico:GND.4", "black", [ "v0" ] ],
+    [ "ledRegen:A", "r2:1", "cyan", [ "v0" ] ],
+    [ "r2:2", "pico:GP15", "cyan", [ "v0" ] ],
+    [ "ledRegen:C", "pico:GND.5", "black", [ "v0" ] ]
+  ]
+}
